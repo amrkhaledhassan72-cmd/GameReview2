@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free Games Portal</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style/style.css" />
+  </head>
+  <body>
+    <!-- Sidebar Navbar -->
+
+    <nav id="sidebar" class="d-flex flex-column align-items-center p-2">
+      <button id="textToggle" class="sidebar-toggle mb-3">
+        <i class="fas fa-eye"></i>
+      </button>
+
+      <a
+        href="#"
+        class="nav-link active nav-cat"
+        category="sports"
+        title="Sports"
+      >
+        <i class="fas fa-dragon"></i>
+        <span></span>
+      </a>
+      <a href="#" class="nav-link nav-cat" category="shooter" title="Shooter">
+        <i class="fas fa-crosshairs"></i>
+        <span></span>
+      </a>
+      <a href="#" class="nav-link nav-cat" category="strategy" title="Strategy">
+        <i class="fas fa-chess"></i>
+        <span></span>
+      </a>
+      <a href="#" class="nav-link nav-cat" category="racing" title="Racing">
+        <i class="fas fa-flag-checkered"></i>
+        <span></span>
+      </a>
+      <a href="#" class="nav-link nav-cat" category="anime" title="Anime">
+        <i class="fas fa-fire"></i>
+        <span></span>
+      </a>
+      <a href="#" class="nav-link nav-cat" category="fighting" title="Fighting">
+        <i class="fas fa-gamepad"></i>
+        <span></span>
+      </a>
+      <a href="#" class="nav-link nav-cat" category="moba" title="MOBA">
+        <i class="fas fa-users"></i>
+        <span></span>
+      </a>
+      <a href="#" class="nav-link nav-cat" category="card" title="Card">
+        <i class="fas fa-hiking"></i>
+        <span></span>
+      </a>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container" style="margin-left: 70px; padding-top: 20px">
+      <div class="d-flex align-items-center mb-4">
+        <h1 class="me-3 mb-0">Free <span id="typingText"></span></h1>
+
+        <input
+          type="text"
+          id="gameSearch"
+          placeholder="Search for a game..."
+          class="form-control form-control-sm"
+          style="max-width: 250px"
+        />
+      </div>
+
+      <!-- Loader -->
+      <div id="loadingIndicator" class="text-center my-5" style="display: none">
+        <div class="spinner-border text-danger" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+
+      <!-- Game List -->
+      <div id="data" class="container-fluid">
+        <div class="row g-4"></div>
+      </div>
+
+      <!-- Game Details -->
+      <div id="details" class="container d-none">
+        <button
+          class="btn btn-danger mb-3 btn-close"
+          style="font-size: 1.2rem; padding: 0.6rem 1rem"
+        ></button>
+
+        <div class="row details-content"></div>
+      </div>
+    </div>
+
+    <!-- scrollTopBtn -->
+    <button id="scrollTopBtn">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- footer  -->
+    <footer id="main-footer" class="text-center">
+      <div class="footer-content">
+        <p class="made-by">Made by <strong>Amr</strong></p>
+        <div class="social-icons">
+          <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+          <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/script.js"></script>
+  </body>
+</html>

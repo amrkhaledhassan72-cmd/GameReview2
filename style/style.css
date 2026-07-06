@@ -1,0 +1,434 @@
+/* ================== Base ================== */
+body {
+  font-family: "Roboto", sans-serif;
+  background-color: #121212;
+  color: #f0f0f0;
+  margin: 0;
+}
+
+/* ================== Sidebar ================== */
+#sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 70px;
+  height: 100%;
+  background-color: #1f1f1f;
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1000;
+}
+
+#sidebar .nav-link {
+  color: #ccc;
+  width: 50px;
+  height: 50px;
+  margin: 0.5rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+#sidebar .nav-link:hover,
+#sidebar .nav-link.active {
+  background-color: #333;
+  color: #ff3c3c;
+  transform: scale(1.1);
+}
+
+/* Tooltip-like hover text */
+#sidebar .nav-link::after {
+  content: attr(title);
+  position: absolute;
+  left: 60px;
+  white-space: nowrap;
+  background: #1f1f1f;
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 5px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  font-size: 0.85rem;
+}
+
+#sidebar .nav-link:hover::after {
+  opacity: 1;
+}
+
+/* Sidebar toggle button */
+.sidebar-toggle {
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 1.5rem;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+}
+
+.sidebar-toggle:hover {
+  color: #ff3c3c;
+  transform: scale(1.2);
+}
+
+/* ================== Main Content ================== */
+#main-content {
+  margin-left: 70px;
+  padding: 2rem;
+}
+
+/* ================== Game Cards ================== */
+.game-card {
+  background-color: #1f1f1f;
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  perspective: 1000px; /* 3D tilt */
+}
+
+.game-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(255, 60, 60, 0.4);
+}
+
+.game-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transform-origin: center center;
+}
+
+.game-card-body {
+  padding: 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.game-card-title {
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  color: #ff3c3c;
+}
+
+.game-card-text {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  color: #ccc;
+}
+
+.game-card-info {
+  font-size: 0.8rem;
+  color: #aaa;
+  margin-bottom: 0.5rem;
+}
+
+/* Buttons */
+.btn-play, .btn-download, .btn-review {
+  background: #ff3c3c;
+  color: #fff;
+  border-radius: 12px;
+  padding: 0.5rem 1rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.btn-play:hover, .btn-download:hover, .btn-review:hover {
+  background: #ff5c5c;
+  transform: scale(1.05);
+}
+
+/* Buttons container */
+.game-card-body .d-flex.justify-content-between {
+  margin-top: auto;
+}
+
+/* ================== Social Icons ================== */
+.game-card .social-icons {
+  display: flex;
+  justify-content: flex-start; /* على الشمال */
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.game-card .social-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background-color: #333;
+  color: #fff;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  font-size: 0.85rem;
+  transform: rotate(-2deg);
+}
+
+.game-card .social-icons a:hover {
+  background: linear-gradient(135deg, #ff3c3c, #ff8c3c);
+  transform: rotate(0deg) translateY(-3px) scale(1.1);
+  box-shadow: 0 5px 15px rgba(255, 60, 60, 0.4);
+}
+
+/* ================== Search ================== */
+#gameSearch {
+  background-color: #1f1f1f;
+  border: 1px solid #333;
+  color: #fff;
+  border-radius: 30px;
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  transition: all 0.35s ease;
+}
+
+#gameSearch::placeholder {
+  color: #888;
+}
+
+#gameSearch:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+#gameSearch:focus {
+  outline: none;
+  border-color: #ff3c3c;
+  box-shadow: 0 0 0 2px rgba(255, 60, 60, 0.25),
+              0 10px 25px rgba(255, 60, 60, 0.35);
+  transform: scale(1.06);
+}
+
+/* ================== Back Button ================== */
+.btn-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  background-color: #fff;
+}
+
+.btn-close:hover {
+  background-color: #ff5c5c;
+  transform: scale(1.1);
+}
+
+/* ================== Typing Text ================== */
+#typingText {
+  color: #ff3c3c;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  border-right: 2px solid #ff3c3c;
+  padding-right: 6px;
+  transition: opacity 0.3s ease;
+}
+
+/* ================== Scroll Top Button ================== */
+#scrollTopBtn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  background: #ff3c3c;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  box-shadow: 0 10px 25px rgba(255, 60, 60, 0.4);
+  transition: all 0.4s ease;
+  z-index: 2000;
+}
+
+#scrollTopBtn.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+#scrollTopBtn:hover {
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 15px 35px rgba(255, 60, 60, 0.6);
+  background: #ff5c5c;
+}
+
+/* ================== Footer ================== */
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 1rem;
+  background: linear-gradient(270deg, #ff3c3c, #ff8c3c, #ff3c3c);
+  background-size: 600% 600%;
+  color: #fff;
+  border-top: 2px solid #ff3c3c;
+  flex-wrap: wrap;
+  font-family: 'Roboto', sans-serif;
+  animation: gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.footer-left p {
+  font-size: 1rem;
+  margin: 0;
+}
+.footer-left small {
+  color: #fff;
+  opacity: 0.8;
+}
+
+.footer-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.footer-social,
+.footer-game-icons {
+  display: flex;
+  gap: 10px;
+}
+
+.footer-social a,
+.footer-game-icons a {
+  width: 35px;
+  height: 35px;
+  background: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.footer-social a:hover,
+.footer-game-icons a:hover {
+  background: linear-gradient(135deg, #ff3c3c, #ff8c3c);
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 8px 20px rgba(255, 60, 60, 0.4);
+}
+
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .footer-right {
+    align-items: center;
+    margin-top: 1rem;
+  }
+}
+
+/* ================== Counters بجانب Search ================== */
+.counters {
+  display: flex;
+  gap: 15px;
+}
+
+.counter {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ff3c3c;
+  transition: all 0.3s ease;
+}
+
+.counter:hover {
+  transform: scale(1.2);
+  color: #ff8c3c;
+}
+
+/* ================== Media ================== */
+@media (max-width: 992px) {
+  #main-content {
+    margin-left: 0;
+  }
+  #sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 1rem 0;
+  }
+  #sidebar .nav-link::after {
+    display: none;
+  }
+}
+
+/* ======= Cards Equal Size ======= */
+.game-card {
+  height: 420px;            /* كل الكروت نفس الطول */
+}
+
+.game-card img {
+  height: 180px;            /* صورة ثابتة */
+}
+
+.game-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+/* ======= Image Tilt Hover ======= */
+.game-card img {
+  transition: transform 0.4s ease;
+}
+
+.game-card:hover img {
+  transform: scale(1.08) rotate(-3deg); /* تكبير + ميل */
+}
+/* ======= Buttons Full Width ======= */
+.btn-group-full {
+  display: flex;
+  gap: 8px;
+  margin-top: auto; /* ينزلهم تحت */
+}
+
+.btn-group-full a {
+  flex: 1;               /* ياخدوا عرض متساوي */
+  text-align: center;
+}
+.btn-download {
+  background: #ff3c3c;
+}
+
+.btn-review {
+  background: #444;
+}
+
+.btn-download:hover {
+  background: #ff6b6b;
+}
+
+.btn-review:hover {
+  background: #666;
+}
